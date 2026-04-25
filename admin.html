@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boshqaruv | Nizomiddin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page">
+  <main class="admin-page-shell">
+    <div class="admin-page-topbar">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Tema almashtirish">Light</button>
+    </div>
+
+    <section class="admin-page-hero">
+      <p class="eyebrow">Yopiq boshqaruv</p>
+      <h1>Nizomiddin boshqaruv paneli</h1>
+      <p class="admin-help">Bosh sahifadagi loyihalarni shu yerdan kiritasiz. 6 tagacha loyiha chiqadi.</p>
+    </section>
+
+    <section class="admin-page-panel" data-tilt>
+      <div class="admin-panel-top">
+        <div>
+          <h3>Loyiha boshqaruvi</h3>
+        </div>
+        <div class="admin-page-actions">
+          <a class="admin-home-link" href="index.html">Saytga qaytish</a>
+          <button class="admin-logout" type="button" data-admin-logout>Chiqish</button>
+        </div>
+      </div>
+
+      <div class="admin-stats">
+        <article>
+          <span>Maksimal loyiha</span>
+          <strong>6 ta</strong>
+        </article>
+        <article>
+          <span>Holat</span>
+          <strong>Faol</strong>
+        </article>
+        <article>
+          <span>Ko'rinish</span>
+          <strong>Bosh sahifa</strong>
+        </article>
+      </div>
+
+      <div class="admin-grid admin-grid-wide">
+        <div class="admin-card">
+          <p class="admin-label">Portfolio loyihalari</p>
+          <h4>Yangi loyiha qo'shish</h4>
+          <div class="admin-form-grid">
+            <label class="admin-field">
+              <span>Loyiha nomi</span>
+              <input type="text" data-project-field="title" placeholder="Masalan: E-commerce store">
+            </label>
+            <label class="admin-field">
+              <span>Loyiha linki</span>
+              <input type="url" data-project-field="url" placeholder="https://...">
+            </label>
+            <label class="admin-field admin-field-full">
+              <span>Loyiha tavsifi</span>
+              <textarea rows="4" data-project-field="description" placeholder="Loyiha haqida qisqa izoh yozing"></textarea>
+            </label>
+          </div>
+          <div class="admin-card-actions">
+            <button class="contact-submit admin-save" type="button" data-project-add>Loyihani qo'shish</button>
+            <p class="admin-message" data-section-message="projects" aria-live="polite"></p>
+          </div>
+          <div class="admin-project-list" data-project-list></div>
+        </div>
+
+        <div class="admin-card">
+          <p class="admin-label">Qo'shimcha</p>
+          <h4>Shaxsiy eslatmalar</h4>
+          <textarea data-admin-notes rows="9" placeholder="O'zingiz uchun eslatmalar yozing..."></textarea>
+          <div class="admin-card-actions">
+            <button class="contact-submit admin-save" type="button" data-admin-save>Saqlash</button>
+            <p class="admin-message" data-admin-message aria-live="polite"></p>
+          </div>
+
+          <p class="admin-label admin-subsection-label">Edit</p>
+          <button class="admin-mini-trigger" type="button" data-open-color-modal>
+            <span class="admin-mini-label">Rang almashtirish</span>
+            <strong>Matn rangini boshqarish</strong>
+          </button>
+
+          <p class="admin-label admin-subsection-label" style="margin-top:24px;">Xabarlar</p>
+          <div data-messages-box style="margin-top:8px;">
+            <p style="opacity:0.5;font-size:0.88em;">Yuklanmoqda...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="admin-color-modal" data-color-modal hidden>
+    <div class="admin-color-backdrop" data-close-color-modal></div>
+    <div class="admin-color-dialog" role="dialog" aria-modal="true" aria-labelledby="color-modal-title">
+      <button class="admin-color-close" type="button" data-close-color-modal aria-label="Rang oynasini yopish">&times;</button>
+      <p class="admin-label">Rang almashtirish</p>
+      <h4 id="color-modal-title">Matn rangini tanlang</h4>
+      <p class="admin-help">Quyidagi 6 ta rangdan birini tanlab saqlasangiz, saytdagi barcha yozuvlar shu rangga o'tadi.</p>
+      <div class="admin-color-grid" data-color-options>
+        <button class="admin-color-option" type="button" data-color-value="#f8efe8" style="--swatch:#f8efe8;">Oq</button>
+        <button class="admin-color-option" type="button" data-color-value="#ff7a59" style="--swatch:#ff7a59;">To'q sariq</button>
+        <button class="admin-color-option" type="button" data-color-value="#ffd166" style="--swatch:#ffd166;">Sariq</button>
+        <button class="admin-color-option" type="button" data-color-value="#7ae582" style="--swatch:#7ae582;">Yashil</button>
+        <button class="admin-color-option" type="button" data-color-value="#6ee7ff" style="--swatch:#6ee7ff;">Moviy</button>
+        <button class="admin-color-option" type="button" data-color-value="#ff3b30" style="--swatch:#ff3b30;">Qizil</button>
+      </div>
+      <div class="admin-card-actions">
+        <button class="contact-submit admin-save" type="button" data-color-save>Rangni saqlash</button>
+        <p class="admin-message" data-color-message aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>
